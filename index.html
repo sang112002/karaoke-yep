@@ -113,6 +113,7 @@
     <button onclick="filterSection('GAME2', this)">Lucky Draw 2</button>
     <button onclick="filterSection('KTV3', this)">KTV Part 03</button>
     <button onclick="filterSection('GAME3', this)">Lucky Draw 3</button>
+    <button onclick="filterSection('FINAL_DRAW', this)">Trao thưởng</button>
     <button class="reset" onclick="resetStatus()">Đặt lại trạng thái</button>
   </div>
 
@@ -193,6 +194,21 @@
       },
       {
         id: "GAME3",
+        type: "game",
+        time: "Sau KTV Part 03",
+        title: "🧩 GAME 3 - Trả lời câu đố (Canva)",
+        items: [
+          {
+            key: "g3_quiz",
+            stt: "Game 3",
+            name: "Trả lời câu đố (24 slides)",
+            note: "Hòa Tạ Thị · Canva",
+            url: "https://www.canva.com/design/DAHeyucOX1q/_BjY2yjbSxWzYAoADOSmKq/edit"
+          }
+        ]
+      },
+      {
+        id: "FINAL_DRAW",
         type: "game",
         time: "01.55pm - 02.30pm",
         title: "🏆 Lucky Draw (03, 02, 01) & KTV Results",
