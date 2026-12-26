@@ -7,45 +7,45 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: #111827;
       color: #f3f4f6;
-      padding: 16px;
-      margin: auto;
-      max-width: 1000px;
+      padding: 12px;
+      margin: 0 auto;
+      max-width: 1040px;
     }
     header {
       text-align: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 2px solid #991b1b;
     }
-    header h1 { color: #facc15; font-size: 22px; margin: 0 0 6px; }
-    header p { color: #9ca3af; font-size: 14px; margin: 0; }
+    header h1 { color: #facc15; font-size: 20px; margin: 0 0 4px; }
+    header p { color: #9ca3af; font-size: 13px; margin: 0; }
 
     .controls {
       display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       justify-content: center;
     }
     button {
-      padding: 9px 14px;
+      padding: 8px 12px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       background: #374151;
       color: #f9fafb;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     button.active { background: #dc2626; }
     button.reset { background: #1f2937; color: #9ca3af; border: 1px solid #374151; }
 
     .block {
       background: #1f2937;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 14px;
       overflow: hidden;
       border: 1px solid #374151;
@@ -54,34 +54,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: #7f1d1d;
       color: #fef08a;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .block-header.game { background: #1e3a8a; color: #bfdbfe; }
     .block-header.info { background: #374151; color: #e5e7eb; }
     .time {
       font-weight: 700;
-      font-size: 13px;
-      background: rgba(0,0,0,0.3);
+      font-size: 12.5px;
+      background: rgba(0, 0, 0, 0.32);
       padding: 4px 8px;
       border-radius: 6px;
       white-space: nowrap;
     }
-    .block-title { font-weight: 700; font-size: 15px; flex: 1; }
+    .block-title { font-weight: 700; font-size: 14.5px; flex: 1; min-width: 180px; }
 
+    /* Desktop table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    table { width: 100%; border-collapse: collapse; }
     th, td {
       padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid #374151;
-      font-size: 14px;
+      font-size: 13.5px;
+      vertical-align: middle;
     }
     tr:last-child td { border-bottom: none; }
-    tr.done { opacity: 0.45; text-decoration: line-through; }
+    tr.done { opacity: 0.5; }
+    tr.done .item-name { text-decoration: line-through; }
+
+    .item-sub { color: #9ca3af; font-size: 12.5px; margin-top: 2px; }
 
     a.btn-open {
       display: inline-block;
@@ -89,23 +94,76 @@
       background: #ef4444;
       color: #fff;
       text-decoration: none;
-      border-radius: 6px;
+      border-radius: 7px;
       font-weight: 600;
       font-size: 13px;
       white-space: nowrap;
+      text-align: center;
     }
     a.btn-open.game { background: #2563eb; }
-    .no-link { color: #9ca3af; font-size: 13px; font-style: italic; }
+    .no-link { color: #9ca3af; font-size: 12.5px; font-style: italic; white-space: nowrap; }
 
     select {
-      padding: 6px 8px;
-      border-radius: 6px;
+      padding: 7px 8px;
+      border-radius: 7px;
       background: #111827;
       color: #fff;
       border: 1px solid #4b5563;
       font-size: 13px;
+      width: 100%;
     }
-    .empty-note { padding: 12px 14px; color: #d1d5db; font-size: 14px; }
+    .empty-note { padding: 12px 14px; color: #d1d5db; font-size: 13.5px; }
+
+    /* Mobile card layout */
+    @media (max-width: 700px) {
+      .table-wrap { overflow-x: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid #374151;
+      }
+      td {
+        padding: 0;
+        border: none;
+      }
+      .cell-top {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .stt-badge {
+        background: #374151;
+        color: #facc15;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        flex-shrink: 0;
+      }
+      .item-name {
+        font-weight: 700;
+        font-size: 14.5px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .item-sub {
+        margin: 0 0 10px 0;
+        font-size: 12.5px;
+        overflow-wrap: anywhere;
+      }
+      .cell-actions {
+        display: grid;
+        grid-template-columns: 1fr 124px;
+        gap: 8px;
+        align-items: center;
+      }
+      .no-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -161,14 +219,7 @@
         time: "12.25pm - 12.35pm",
         title: "🎁 Lucky Draw x 10 Starter Prize",
         items: [
-          {
-            key: "g1",
-            stt: "Game 1",
-            name: "Bốc thăm may mắn – 10 giải khởi động",
-            note: "Trao: Phạm Dũng Hương",
-            itemType: "game",
-            url: "https://..."
-          }
+          { key: "g1", stt: "Game 1", name: "Bốc thăm may mắn – 10 giải khởi động", note: "Trao: Phạm Dũng Hương", itemType: "game", url: "https://..." }
         ]
       },
       {
@@ -198,6 +249,7 @@
             itemType: "game",
             url: "https://..."
           }
+
         ]
       },
       {
@@ -219,14 +271,14 @@
         time: "01.55pm - 02.30pm",
         title: "🏆 Lucky Draw (03, 02, 01) & KTV Results",
         items: [
-         { key: "g3_1", stt: "01", name: "Lucky Draw 03 Prize x 02", note: "Bốc/Trao: Lisa.nguyễn", itemType: "game", url: "https://..." },
+          { key: "g3_1", stt: "01", name: "Lucky Draw 03 Prize x 02", note: "Bốc/Trao: Lisa.nguyễn", itemType: "game", url: "https://..." },
           { key: "g3_2", stt: "02", name: "KTV Results Last 09", note: "Công bố Top 9", itemType: "info", url: "#" },
           { key: "g3_3", stt: "03", name: "Lucky Draw 02 Prize x 01", note: "Bốc/Trao: CK.Lou", itemType: "game", url: "https://..." },
           {
             key: "g3_4",
             stt: "04",
             name: "KTV Results 03 (VND500,000), 02 (VND800,000), 01 (VND1,200,000)",
-            note: " giải 03/ giải 02: CK.LOU · giải 01: LUCAS LIU / CK LOU",
+            note: "Giải 03/ Giải 02: CK.LOU · Giải 01: LUCAS LIU / CK LOU",
             itemType: "info",
             url: "#"
           },
@@ -249,9 +301,14 @@
       try { localStorage.setItem(storageKey, JSON.stringify(savedStatus)); } catch (e) {}
     }
 
+    function isMobile() {
+      return window.matchMedia("(max-width: 700px)").matches;
+    }
+
     function render() {
       const container = document.getElementById("timeline");
       container.innerHTML = "";
+      const mobile = isMobile();
 
       schedule
         .filter(block => currentFilter === "ALL" || block.id === currentFilter)
@@ -284,21 +341,43 @@
                 actionHtml = `<a class="${btnClass}" href="${item.url}" target="_blank" rel="noopener">${btnText}</a>`;
               }
 
-              html += `
-                <tr class="${rowClass}">
-                  <td style="width:70px;"><b>${item.stt}</b></td>
-                  <td><b>${item.name}</b></td>
-                  <td style="width:140px; color:#9ca3af;">${item.note || "-"}</td>
-                  <td style="width:145px;">${actionHtml}</td>
-                  <td style="width:120px;">
-                    <select onchange="updateStatus('${item.key}', this.value)">
-                      <option value="Chưa diễn" ${st === "Chưa diễn" ? "selected" : ""}>Chưa diễn</option>
-                      <option value="Đã xong" ${st === "Đã xong" ? "selected" : ""}>Đã xong</option>
-                      <option value="Dự phòng" ${st === "Dự phòng" ? "selected" : ""}>Dự phòng</option>
-                    </select>
-                  </td>
-                </tr>
+              const selectHtml = `
+                <select onchange="updateStatus('${item.key}', this.value)">
+                  <option value="Chưa diễn" ${st === "Chưa diễn" ? "selected" : ""}>Chưa diễn</option>
+                  <option value="Đã xong" ${st === "Đã xong" ? "selected" : ""}>Đã xong</option>
+                  <option value="Dự phòng" ${st === "Dự phòng" ? "selected" : ""}>Dự phòng</option>
+                </select>
               `;
+
+              if (mobile) {
+                html += `
+                  <tr class="${rowClass}">
+                    <td>
+                      <div class="cell-top">
+                        <span class="stt-badge">${item.stt}</span>
+                        <div class="item-name">${item.name}</div>
+                      </div>
+                      <div class="item-sub">${item.note || "-"}</div>
+                      <div class="cell-actions">
+                        ${actionHtml}
+                        ${selectHtml}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              } else {
+                html += `
+                  <tr class="${rowClass}">
+                    <td style="width:74px;"><b>${item.stt}</b></td>
+                    <td>
+                      <div class="item-name">${item.name}</div>
+                      <div class="item-sub">${item.note || "-"}</div>
+                    </td>
+                    <td style="width:145px;">${actionHtml}</td>
+                    <td style="width:130px;">${selectHtml}</td>
+                  </tr>
+                `;
+              }
             });
             html += `</tbody></table></div>`;
           } else {
@@ -329,6 +408,7 @@
       render();
     }
 
+    window.addEventListener("resize", render);
     render();
   </script>
 </body>
