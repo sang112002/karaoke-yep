@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XingR Technologies (VN) - New Year Party 2026</title>
+  <title>XingR Technologies (VN) - New Year Party 2027</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -62,7 +62,14 @@
     }
     .block-header.game { background: #1e3a8a; color: #bfdbfe; }
     .block-header.info { background: #374151; color: #e5e7eb; }
-    .time { font-weight: 700; font-size: 13px; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .time {
+      font-weight: 700;
+      font-size: 13px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
     .block-title { font-weight: 700; font-size: 15px; flex: 1; }
 
     .table-wrap { overflow-x: auto; }
@@ -88,6 +95,8 @@
       white-space: nowrap;
     }
     a.btn-open.game { background: #2563eb; }
+    .no-link { color: #9ca3af; font-size: 13px; font-style: italic; }
+
     select {
       padding: 6px 8px;
       border-radius: 6px;
@@ -102,27 +111,23 @@
 <body>
   <header>
     <h1>🎉 XingR Technologies (VN) New Year Party</h1>
-    <p>24 January 2026 — Bảng điều khiển MC (KTV & Lucky Draw)</p>
+    <p>24 January 2027 — Bảng điều khiển MC (KTV, Mini Games & Lucky Draw)</p>
   </header>
 
   <div class="controls">
     <button class="active" onclick="filterSection('ALL', this)">Tất cả</button>
     <button onclick="filterSection('KTV1', this)">KTV Part 01</button>
     <button onclick="filterSection('GAME1', this)">Lucky Draw 1</button>
-    <button onclick="filterSection('KTV2', this)">KTV Part 02</button>
+    <button onclick="filterSection('KTV2', this)">KTV Part 02 + Game</button>
     <button onclick="filterSection('GAME2', this)">Lucky Draw 2</button>
-    <button onclick="filterSection('KTV3', this)">KTV Part 03</button>
-    <button onclick="filterSection('GAME3', this)">Lucky Draw 3</button>
-    <button onclick="filterSection('FINAL_DRAW', this)">Trao thưởng</button>
+    <button onclick="filterSection('KTV3', this)">KTV Part 03 + Game</button>
+    <button onclick="filterSection('FINAL_DRAW', this)">Trao thưởng & KTV Results</button>
     <button class="reset" onclick="resetStatus()">Đặt lại trạng thái</button>
   </div>
 
   <div id="timeline"></div>
 
   <script>
-    // =========================================================
-    // DÁN LINK THẬT CỦA BẠN VÀO TRƯỜNG url: "..." Ở DƯỚI ĐÂY
-    // =========================================================
     const schedule = [
       {
         id: "OPEN",
@@ -142,7 +147,7 @@
         id: "KTV1",
         type: "ktv",
         time: "12.00pm - 12.25pm",
-        title: "🎤 KTV Competition x04 (Part 01)",
+        title: "🎤 KTV Competition x 04 (Part 01)",
         items: [
           { key: "k1", stt: "01", name: "Trần Văn Hiệp - Đi để trở về", note: "Trạm Bỏ Kim · VA0179", url: "https://youtube.com/..." },
           { key: "k2", stt: "02", name: "Đường T.H.Nhã & Hoàng T.Uyên - Có chút ngọt ngào / 有点甜", note: "Song ca · PPD", url: "https://youtube.com/..." },
@@ -153,58 +158,45 @@
       {
         id: "GAME1",
         type: "game",
-        time: "12.25pm - 12.40pm",
+        time: "12.25pm - 12.35pm",
         title: "🎁 Lucky Draw x 10 Starter Prize",
         items: [
-          { key: "g1", stt: "Game 1", name: "Lucky Draw - Starter Prize (10 giải)", note: "Trò chơi 1", url: "https://" }
+          { key: "g1", stt: "Game 1", name: "Lucky Draw - Starter Prize (10 giải)", note: "Trò chơi 1", itemType: "game", url: "https://..." }
         ]
       },
       {
         id: "KTV2",
         type: "ktv",
-        time: "12.40pm - 01.05pm",
-        title: "🎤 KTV Competition x04 (Part 02)",
+        time: "12.35pm - 01.10pm",
+        title: "🎤 KTV Competition x 04 (Part 02) + Mini Games",
         items: [
           { key: "k5", stt: "05", name: "Lý Văn Mười - Em là cô giáo vùng cao", note: "trạm chỉnh kim · VA0305", url: "https://www.youtube.com/watch?v=gm0zYgP1dcs" },
           { key: "k6", stt: "06", name: "Nguyễn Thị Thu Hà - Tình yêu màu nắng", note: "QCD · VA0134", url: "https://youtube.com/..." },
           { key: "k7", stt: "07", name: "Nguyễn Thu Hà - Mylove", note: "PPD · VA0123", url: "https://youtube.com/..." },
-          { key: "k8", stt: "08", name: "Lường Kim Dung - Tiếng kèn mùa ban nở", note: "trạm chỉnh kim · VA0051", url: "https://www.youtube.com/watch?v=3vcLEeAJ2I8" }
+          { key: "k8", stt: "08", name: "Lường Kim Dung - Tiếng kèn mùa ban nở", note: "trạm chỉnh kim · VA0051", url: "https://www.youtube.com/watch?v=3vcLEeAJ2I8" },
+          { key: "mg1", stt: "Mini", name: "Mini Games (sau Part 02)", note: "Chơi game", itemType: "game", url: "https://..." }
         ]
       },
       {
         id: "GAME2",
         type: "game",
-        time: "01.05pm - 01.20pm",
+        time: "01.10pm - 01.20pm",
         title: "🎁 Lucky Draw x 10 Consolation Prize",
         items: [
-          { key: "g2", stt: "Game 2", name: "Lucky Draw - Consolation Prize (10 giải)", note: "Trò chơi 2", url: "https://" }
+          { key: "g2", stt: "Game 2", name: "Lucky Draw - Consolation Prize (10 giải)", note: "Trò chơi 2", itemType: "game", url: "https://..." }
         ]
       },
       {
         id: "KTV3",
         type: "ktv",
-        time: "01.20pm - 01.45pm",
-        title: "🎤 KTV Competition x04 (Part 03)",
+        time: "01.20pm - 01.55pm",
+        title: "🎤 KTV Competition x 04 (Part 03) + Mini Games",
         items: [
           { key: "k9", stt: "09", name: "Hà Văn Tần - Vấn vương chợ tình", note: "trạm hàn kim · VA0159", url: "https://www.youtube.com/watch?v=C0b7r4BjU68" },
           { key: "k10", stt: "10", name: "Vừ Thị Mua - Tiếng hát giữa rừng Pác Pó", note: "trạm bỏ kim · VA0032", url: "https://www.youtube.com/watch?v=8lUQSGyFX28" },
           { key: "k11", stt: "11", name: "Nguyễn Đăng Sáng - Cơm đoàn viên", note: "ITD · VA0076", url: "https://www.youtube.com/watch?v=8z3JkJeh9vc" },
-          { key: "k12", stt: "12", name: "Đào Thị Phượng - Thương nhau lý tơ hồng", note: "Trạm Bỏ Kim · VA0077", url: "https://youtube.com/..." }
-        ]
-      },
-      {
-        id: "GAME3",
-        type: "game",
-        time: "Sau KTV Part 03",
-        title: "🧩 GAME 3 - Trả lời câu đố",
-        items: [
-          {
-            key: "g3_quiz",
-            stt: "Game 3",
-            name: "Trả lời câu đố",
-            note: "Trò chơi 3",
-            url: "https:"
-          }
+          { key: "k12", stt: "12", name: "Đào Thị Phượng - Thương nhau lý tơ hồng", note: "Trạm Bỏ Kim · VA0077", url: "https://youtube.com/..." },
+          { key: "g3_quiz", stt: "Game 3", name: "Trả lời câu đố (24 slides)", note: "Hòa Tạ Thị · Canva", itemType: "game", url: "https://www.canva.com/design/DAHeyucOX1q/_BjY2yjbSxWzYAoADOSmKq/edit" }
         ]
       },
       {
@@ -213,17 +205,17 @@
         time: "01.55pm - 02.30pm",
         title: "🏆 Lucky Draw (03, 02, 01) & KTV Results",
         items: [
-          { key: "g3_1", stt: "01", name: "Lucky Draw 03 Prize x 02", note: "Giải Ba (x02)", url: "https://..." },
-          { key: "g3_2", stt: "02", name: "KTV Results Last 09", note: "Công bố Top 9", url: "#" },
-          { key: "g3_3", stt: "03", name: "Lucky Draw 02 Prize x 01", note: "Giải Nhì (x01)", url: "https://..." },
-          { key: "g3_4", stt: "04", name: "KTV Results 03 (VND500,000), 02 (VND800,000), 01 (VND1,200,000)", note: "Trao giải KTV", url: "#" },
-          { key: "g3_5", stt: "05", name: "Lucky Draw 01 Prize x 01", note: "Giải Nhất (x01)", url: "https://..." }
+          { key: "g3_1", stt: "01", name: "Lucky Draw 03 Prize x 02", note: "Giải Ba (x02)", itemType: "game", url: "https://..." },
+          { key: "g3_2", stt: "02", name: "KTV Results Last 09", note: "Công bố Top 9", itemType: "info", url: "#" },
+          { key: "g3_3", stt: "03", name: "Lucky Draw 02 Prize x 01", note: "Giải Nhì (x01)", itemType: "game", url: "https://..." },
+          { key: "g3_4", stt: "04", name: "KTV Results 03 (VND500,000), 02 (VND800,000), 01 (VND1,200,000)", note: "Trao giải KTV", itemType: "info", url: "#" },
+          { key: "g3_5", stt: "05", name: "Lucky Draw 01 Prize x 01", note: "Giải Nhất (x01)", itemType: "game", url: "https://..." }
         ]
       }
     ];
 
     let currentFilter = "ALL";
-    const storageKey = "xingr_yep_2026_status";
+    const storageKey = "xingr_yep_2027_status";
     let savedStatus = {};
 
     try {
@@ -258,18 +250,25 @@
           `;
 
           if (block.items.length > 0) {
-            const btnClass = block.type === "game" ? "btn-open game" : "btn-open";
-            const btnText = block.type === "game" ? "▶ Mở Trò chơi" : "▶ Mở Karaoke";
             html += `<div class="table-wrap"><table><tbody>`;
             block.items.forEach(item => {
               const st = savedStatus[item.key] || "Chưa diễn";
               const rowClass = st === "Đã xong" ? "done" : "";
+
+              let actionHtml = `<span class="no-link">MC công bố</span>`;
+              if (item.url && item.url !== "#") {
+                const isGame = item.itemType === "game";
+                const btnClass = isGame ? "btn-open game" : "btn-open";
+                const btnText = isGame ? "▶ Mở Trò chơi" : "▶ Mở Karaoke";
+                actionHtml = `<a class="${btnClass}" href="${item.url}" target="_blank" rel="noopener">${btnText}</a>`;
+              }
+
               html += `
                 <tr class="${rowClass}">
                   <td style="width:70px;"><b>${item.stt}</b></td>
                   <td><b>${item.name}</b></td>
-                  <td style="width:110px; color:#9ca3af;">${item.note || "-"}</td>
-                  <td style="width:140px;"><a class="${btnClass}" href="${item.url}" target="_blank" rel="noopener">${btnText}</a></td>
+                  <td style="width:140px; color:#9ca3af;">${item.note || "-"}</td>
+                  <td style="width:145px;">${actionHtml}</td>
                   <td style="width:120px;">
                     <select onchange="updateStatus('${item.key}', this.value)">
                       <option value="Chưa diễn" ${st === "Chưa diễn" ? "selected" : ""}>Chưa diễn</option>
