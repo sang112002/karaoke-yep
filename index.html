@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách Karaoke YEP</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: #18181b; color: #f4f4f5; padding: 14px; margin: auto; max-width: 960px; }
+    h1 { color: #facc15; font-size: 20px; margin: 4px 0 12px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    button { padding: 10px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #3f3f46; color: #fff; font-size: 14px; }
+    button.active { background: #dc2626; }
+    button.reset { background: #27272a; margin-left: auto; color: #a1a1aa; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; background: #27272a; min-width: 560px; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #3f3f46; font-size: 14px; }
+    th { background: #991b1b; color: #fef08a; }
+    tr.done { opacity: 0.45; text-decoration: line-through; }
+    a.play { display: inline-block; padding: 8px 12px; background: #ef4444; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+    select { padding: 8px; border-radius: 6px; background: #18181b; color: #fff; border: 1px solid #52525b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>🎤 Danh sách Karaoke YEP (KTV Competition)</h1>
+  <div class="controls">
+    <button class="active" onclick="filterPart('ALL', this)">Tất cả</button>
+    <button onclick="filterPart('Part 1', this)">Part 1</button>
+    <button onclick="filterPart('Part 2', this)">Part 2</button>
+    <button onclick="filterPart('Part 3', this)">Part 3</button>
+    <button class="reset" onclick="resetStatus()">Đặt lại</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>STT</th>
+          <th>Tên bài - Người hát</th>
+          <th>Ghi chú</th>
+          <th>Video</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody id="song-list"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const songs = [
+      { id: 1, part: "Part 1", title: "Trần Văn Hiệp - Đi để trở về", note: "", url: "https://www.youtube.com/results?search_query=Di+de+tro+ve+karaoke" },
+      { id: 2, part: "Part 1", title: "Đường T.H.Nhã & Hoàng T.Uyên - Lời đường mật / 情话", note: "Song ca", url: "https://www.youtube.com/results?search_query=Loi+duong+mat+karaoke" },
+      { id: 3, part: "Part 1", title: "Nguyễn Văn Khương - 50 năm về sau", note: "", url: "https://www.youtube.com/results?search_query=50+nam+ve+sau+karaoke" },
+      { id: 4, part: "Part 1", title: "Đinh Thị Huệ - Đoàn Xuân Ca", note: "", url: "https://www.youtube.com/results?search_query=Doan+Xuan+Ca+karaoke" },
+      { id: 9, part: "Part 3", title: "Hà Văn Tần - Vấn vương chợ tình", note: "", url: "https://www.youtube.com/results?search_query=Van+vuong+cho+tinh+karaoke" },
+      { id: 10, part: "Part 3", title: "Vừ Thị Mua - Tiếng hát giữa rừng Pác Pó", note: "", url: "https://www.youtube.com/results?search_query=Tieng+hat+giua+rung+Pac+Po+karaoke" },
+      { id: 11, part: "Part 3", title: "Nguyễn Đăng Sáng - Cơm đoàn viên", note: "", url: "https://www.youtube.com/results?search_query=Com+doan+vien+karaoke" }
+    ];
+
+    let currentFilter = "ALL";
+    const storageKey = "yep_ktv_status_v1";
+    let savedStatus = {};
+
+    try {
+      savedStatus = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch (e) {
+      savedStatus = {};
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(savedStatus));
+      } catch (e) {}
+    }
+
+    function render() {
+      const tbody = document.getElementById("song-list");
+      tbody.innerHTML = "";
+      songs
+        .filter(s => currentFilter === "ALL" || s.part === currentFilter)
+        .forEach(s => {
+          const st = savedStatus[s.id] || "Chưa hát";
+          const tr = document.createElement("tr");
+          if (st === "Đã hát") tr.classList.add("done");
+          tr.innerHTML = `
+            <td>${s.part}</td>
+            <td>${s.id}</td>
+            <td><b>${s.title}</b></td>
+            <td>${s.note || "-"}</td>
+            <td><a class="play" href="${s.url}" target="_blank" rel="noopener">▶ Mở Karaoke</a></td>
+            <td>
+              <select onchange="updateStatus(${s.id}, this.value)">
+                <option value="Chưa hát" ${st === "Chưa hát" ? "selected" : ""}>Chưa hát</option>
+                <option value="Đã hát" ${st === "Đã hát" ? "selected" : ""}>Đã hát</option>
+                <option value="Dự phòng" ${st === "Dự phòng" ? "selected" : ""}>Dự phòng</option>
+              </select>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+    }
+
+    function updateStatus(id, val) {
+      savedStatus[id] = val;
+      saveData();
+      render();
+    }
+
+    function filterPart(part, btn) {
+      currentFilter = part;
+      document.querySelectorAll(".controls button:not(.reset)").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function resetStatus() {
+      savedStatus = {};
+      try { localStorage.removeItem(storageKey); } catch (e) {}
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
