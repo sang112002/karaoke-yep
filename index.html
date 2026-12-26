@@ -3,63 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danh sách Karaoke YEP</title>
+  <title>XingR Technologies (VN) - New Year Party 2026</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: "Segoe UI", system-ui, sans-serif; background: #18181b; color: #f4f4f5; padding: 14px; margin: auto; max-width: 960px; }
-    h1 { color: #facc15; font-size: 20px; margin: 4px 0 12px; }
-    .controls { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    button { padding: 10px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #3f3f46; color: #fff; font-size: 14px; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #111827;
+      color: #f3f4f6;
+      padding: 16px;
+      margin: auto;
+      max-width: 1000px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #991b1b;
+    }
+    header h1 { color: #facc15; font-size: 22px; margin: 0 0 6px; }
+    header p { color: #9ca3af; font-size: 14px; margin: 0; }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #374151;
+      color: #f9fafb;
+      font-size: 13px;
+    }
     button.active { background: #dc2626; }
-    button.reset { background: #27272a; margin-left: auto; color: #a1a1aa; }
-    .table-wrap { overflow-x: auto; border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; background: #27272a; min-width: 560px; }
-    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #3f3f46; font-size: 14px; }
-    th { background: #991b1b; color: #fef08a; }
+    button.reset { background: #1f2937; color: #9ca3af; border: 1px solid #374151; }
+
+    .block {
+      background: #1f2937;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid #374151;
+    }
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #7f1d1d;
+      color: #fef08a;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .block-header.game { background: #1e3a8a; color: #bfdbfe; }
+    .block-header.info { background: #374151; color: #e5e7eb; }
+    .time { font-weight: 700; font-size: 13px; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .block-title { font-weight: 700; font-size: 15px; flex: 1; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #374151;
+      font-size: 14px;
+    }
+    tr:last-child td { border-bottom: none; }
     tr.done { opacity: 0.45; text-decoration: line-through; }
-    a.play { display: inline-block; padding: 8px 12px; background: #ef4444; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; }
-    select { padding: 8px; border-radius: 6px; background: #18181b; color: #fff; border: 1px solid #52525b; font-size: 14px; }
+
+    a.btn-open {
+      display: inline-block;
+      padding: 7px 12px;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    a.btn-open.game { background: #2563eb; }
+    select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #111827;
+      color: #fff;
+      border: 1px solid #4b5563;
+      font-size: 13px;
+    }
+    .empty-note { padding: 12px 14px; color: #d1d5db; font-size: 14px; }
   </style>
 </head>
 <body>
-  <h1>🎤 Danh sách Karaoke YEP (KTV Competition)</h1>
+  <header>
+    <h1>🎉 XingR Technologies (VN) New Year Party</h1>
+    <p>24 January 2026 — Bảng điều khiển MC (KTV & Lucky Draw)</p>
+  </header>
+
   <div class="controls">
-    <button class="active" onclick="filterPart('ALL', this)">Tất cả</button>
-    <button onclick="filterPart('Part 1', this)">Part 1</button>
-    <button onclick="filterPart('Part 2', this)">Part 2</button>
-    <button onclick="filterPart('Part 3', this)">Part 3</button>
-    <button class="reset" onclick="resetStatus()">Đặt lại</button>
+    <button class="active" onclick="filterSection('ALL', this)">Tất cả</button>
+    <button onclick="filterSection('KTV1', this)">KTV Part 01</button>
+    <button onclick="filterSection('GAME1', this)">Lucky Draw 1</button>
+    <button onclick="filterSection('KTV2', this)">KTV Part 02</button>
+    <button onclick="filterSection('GAME2', this)">Lucky Draw 2</button>
+    <button onclick="filterSection('KTV3', this)">KTV Part 03</button>
+    <button onclick="filterSection('GAME3', this)">Lucky Draw 3</button>
+    <button class="reset" onclick="resetStatus()">Đặt lại trạng thái</button>
   </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Part</th>
-          <th>STT</th>
-          <th>Tên bài - Người hát</th>
-          <th>Ghi chú</th>
-          <th>Video</th>
-          <th>Trạng thái</th>
-        </tr>
-      </thead>
-      <tbody id="song-list"></tbody>
-    </table>
-  </div>
+  <div id="timeline"></div>
 
   <script>
-    const songs = [
-      { id: 1, part: "Part 1", title: "Trần Văn Hiệp - Đi để trở về", note: "", url: "https://www.youtube.com/results?search_query=Di+de+tro+ve+karaoke" },
-      { id: 2, part: "Part 1", title: "Đường T.H.Nhã & Hoàng T.Uyên - Lời đường mật / 情话", note: "Song ca", url: "https://www.youtube.com/results?search_query=Loi+duong+mat+karaoke" },
-      { id: 3, part: "Part 1", title: "Nguyễn Văn Khương - 50 năm về sau", note: "", url: "https://www.youtube.com/results?search_query=50+nam+ve+sau+karaoke" },
-      { id: 4, part: "Part 1", title: "Đinh Thị Huệ - Đoàn Xuân Ca", note: "", url: "https://www.youtube.com/results?search_query=Doan+Xuan+Ca+karaoke" },
-      { id: 9, part: "Part 3", title: "Hà Văn Tần - Vấn vương chợ tình", note: "", url: "https://www.youtube.com/results?search_query=Van+vuong+cho+tinh+karaoke" },
-      { id: 10, part: "Part 3", title: "Vừ Thị Mua - Tiếng hát giữa rừng Pác Pó", note: "", url: "https://www.youtube.com/results?search_query=Tieng+hat+giua+rung+Pac+Po+karaoke" },
-      { id: 11, part: "Part 3", title: "Nguyễn Đăng Sáng - Cơm đoàn viên", note: "", url: "https://www.youtube.com/results?search_query=Com+doan+vien+karaoke" }
+    // =========================================================
+    // DÁN LINK THẬT CỦA BẠN VÀO TRƯỜNG url: "..." Ở DƯỚI ĐÂY
+    // =========================================================
+    const schedule = [
+      {
+        id: "OPEN",
+        type: "info",
+        time: "11.30am - 12.00pm",
+        title: "Lion Dance + CEO Speech + Video",
+        items: []
+      },
+      {
+        id: "LUNCH",
+        type: "info",
+        time: "12.00pm - 2.00pm",
+        title: "Start Lunch",
+        items: []
+      },
+      {
+        id: "KTV1",
+        type: "ktv",
+        time: "12.00pm - 12.25pm",
+        title: "🎤 KTV Competition x04 (Part 01)",
+        items: [
+          { key: "k1", stt: "01", name: "Trần Văn Hiệp - Đi để trở về", note: "摆针 · VA0179", url: "https://youtube.com/..." },
+          { key: "k2", stt: "02", name: "Đường T.H.Nhã & Hoàng T.Uyên - Có chút ngọt ngào / 有点甜", note: "Song ca · PPD", url: "https://youtube.com/..." },
+          { key: "k3", stt: "03", name: "Nguyễn Văn Khương - 50 năm về sau", note: "焊站 · VA0238", url: "https://youtube.com/..." },
+          { key: "k4", stt: "04", name: "Đinh Thị Huệ - Đoàn Xuân Ca", note: "QCD · VA0183", url: "https://youtube.com/..." }
+        ]
+      },
+      {
+        id: "GAME1",
+        type: "game",
+        time: "12.25pm - 12.40pm",
+        title: "🎁 Lucky Draw x 10 Starter Prize",
+        items: [
+          { key: "g1", stt: "Game 1", name: "Lucky Draw - Starter Prize (10 giải)", note: "Trò chơi 1", url: "https://..." }
+        ]
+      },
+      {
+        id: "KTV2",
+        type: "ktv",
+        time: "12.40pm - 01.05pm",
+        title: "🎤 KTV Competition x04 (Part 02)",
+        items: [
+          { key: "k5", stt: "05", name: "Lý Văn Mười - Em là cô giáo vùng cao", note: "", url: "https://youtube.com/..." },
+          { key: "k6", stt: "06", name: "Nguyễn Thị Thu Hà - Tình yêu màu nắng", note: "", url: "https://youtube.com/..." },
+          { key: "k7", stt: "07", name: "Nguyễn Thu Hà - Mylove", note: "", url: "https://youtube.com/..." },
+          { key: "k8", stt: "08", name: "Lường Kim Dung - Tiếng kèn mùa ban nở", note: "", url: "https://youtube.com/..." }
+        ]
+      },
+      {
+        id: "GAME2",
+        type: "game",
+        time: "01.05pm - 01.20pm",
+        title: "🎁 Lucky Draw x 10 Consolation Prize",
+        items: [
+          { key: "g2", stt: "Game 2", name: "Lucky Draw - Consolation Prize (10 giải)", note: "Trò chơi 2", url: "https://..." }
+        ]
+      },
+      {
+        id: "KTV3",
+        type: "ktv",
+        time: "01.20pm - 01.45pm",
+        title: "🎤 KTV Competition x04 (Part 03)",
+        items: [
+          { key: "k9", stt: "09", name: "Hà Văn Tần - Vấn vương chợ tình", note: "", url: "https://youtube.com/..." },
+          { key: "k10", stt: "10", name: "Vừ Thị Mua - Tiếng hát giữa rừng Pác Pó", note: "", url: "https://youtube.com/..." },
+          { key: "k11", stt: "11", name: "Nguyễn Đăng Sáng - Cơm đoàn viên", note: "", url: "https://youtube.com/..." },
+          { key: "k12", stt: "12", name: "Bài hát số 12 (điền tên vào đây)", note: "", url: "https://youtube.com/..." }
+        ]
+      },
+      {
+        id: "GAME3",
+        type: "game",
+        time: "01.45pm - 02.30pm",
+        title: "🏆 Lucky Draw 03 Prize x02, 02 Prize x01, 01 Prize x01 & KTV Results",
+        items: [
+          { key: "g3", stt: "Game 3", name: "Lucky Draw - Giải Ba (x02), Giải Nhì (x01), Giải Nhất (x01)", note: "Trò chơi 3", url: "https://..." }
+        ]
+      }
     ];
 
     let currentFilter = "ALL";
-    const storageKey = "yep_ktv_status_v1";
+    const storageKey = "xingr_yep_2026_status";
     let savedStatus = {};
 
     try {
@@ -69,46 +213,71 @@
     }
 
     function saveData() {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(savedStatus));
-      } catch (e) {}
+      try { localStorage.setItem(storageKey, JSON.stringify(savedStatus)); } catch (e) {}
     }
 
     function render() {
-      const tbody = document.getElementById("song-list");
-      tbody.innerHTML = "";
-      songs
-        .filter(s => currentFilter === "ALL" || s.part === currentFilter)
-        .forEach(s => {
-          const st = savedStatus[s.id] || "Chưa hát";
-          const tr = document.createElement("tr");
-          if (st === "Đã hát") tr.classList.add("done");
-          tr.innerHTML = `
-            <td>${s.part}</td>
-            <td>${s.id}</td>
-            <td><b>${s.title}</b></td>
-            <td>${s.note || "-"}</td>
-            <td><a class="play" href="${s.url}" target="_blank" rel="noopener">▶ Mở Karaoke</a></td>
-            <td>
-              <select onchange="updateStatus(${s.id}, this.value)">
-                <option value="Chưa hát" ${st === "Chưa hát" ? "selected" : ""}>Chưa hát</option>
-                <option value="Đã hát" ${st === "Đã hát" ? "selected" : ""}>Đã hát</option>
-                <option value="Dự phòng" ${st === "Dự phòng" ? "selected" : ""}>Dự phòng</option>
-              </select>
-            </td>
+      const container = document.getElementById("timeline");
+      container.innerHTML = "";
+
+      schedule
+        .filter(block => currentFilter === "ALL" || block.id === currentFilter)
+        .forEach(block => {
+          const card = document.createElement("div");
+          card.className = "block";
+
+          let headerClass = "block-header";
+          if (block.type === "game") headerClass += " game";
+          if (block.type === "info") headerClass += " info";
+
+          let html = `
+            <div class="${headerClass}">
+              <span class="time">${block.time}</span>
+              <span class="block-title">${block.title}</span>
+            </div>
           `;
-          tbody.appendChild(tr);
+
+          if (block.items.length > 0) {
+            const btnClass = block.type === "game" ? "btn-open game" : "btn-open";
+            const btnText = block.type === "game" ? "▶ Mở Trò chơi" : "▶ Mở Karaoke";
+            html += `<div class="table-wrap"><table><tbody>`;
+            block.items.forEach(item => {
+              const st = savedStatus[item.key] || "Chưa diễn";
+              const rowClass = st === "Đã xong" ? "done" : "";
+              html += `
+                <tr class="${rowClass}">
+                  <td style="width:70px;"><b>${item.stt}</b></td>
+                  <td><b>${item.name}</b></td>
+                  <td style="width:110px; color:#9ca3af;">${item.note || "-"}</td>
+                  <td style="width:140px;"><a class="${btnClass}" href="${item.url}" target="_blank" rel="noopener">${btnText}</a></td>
+                  <td style="width:120px;">
+                    <select onchange="updateStatus('${item.key}', this.value)">
+                      <option value="Chưa diễn" ${st === "Chưa diễn" ? "selected" : ""}>Chưa diễn</option>
+                      <option value="Đã xong" ${st === "Đã xong" ? "selected" : ""}>Đã xong</option>
+                      <option value="Dự phòng" ${st === "Dự phòng" ? "selected" : ""}>Dự phòng</option>
+                    </select>
+                  </td>
+                </tr>
+              `;
+            });
+            html += `</tbody></table></div>`;
+          } else {
+            html += `<div class="empty-note">Theo chương trình chung (không có link bài hát/trò chơi).</div>`;
+          }
+
+          card.innerHTML = html;
+          container.appendChild(card);
         });
     }
 
-    function updateStatus(id, val) {
-      savedStatus[id] = val;
+    function updateStatus(key, val) {
+      savedStatus[key] = val;
       saveData();
       render();
     }
 
-    function filterPart(part, btn) {
-      currentFilter = part;
+    function filterSection(id, btn) {
+      currentFilter = id;
       document.querySelectorAll(".controls button:not(.reset)").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       render();
